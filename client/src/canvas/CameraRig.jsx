@@ -13,22 +13,22 @@ const CameraRig = ({ children }) => {
         const isMobile = window.innerWidth <= 600;
 
         // set the initial position of model
-        let targetPosition = [-0.4, 0, 2];
+        let targetPosition = [-0.4, 0, 3.5];
         if (snap.intro) {
-            if (isBreakpoint) targetPosition = [0, 0, 2];
-            if (isMobile) targetPosition = [0, 0.2, 2.5];
+            if (isBreakpoint) targetPosition = [0, 0, 3.5];
+            if (isMobile) targetPosition = [0, 0.2, 4];
         } else {
-            if (isMobile) targetPosition = [0, 0, 2.5];
-            else targetPosition = [0, 0, 2];
+            if (isMobile) targetPosition = [0, 0, 4];
+            else targetPosition = [0, 0, 3.5];
         }
 
         // set camera position
         easing.damp3(state.camera.position, targetPosition, 0.25, delta)
 
-        // set the model rotation smoothly
+        // set the model rotation smoothly (horizontal: left-right drag, vertical: up-down drag)
         easing.dampE(
             group.current.rotation,
-            [state.pointer.y / 10, -state.pointer.x / 5, 0],
+            [-state.pointer.x / 5, state.pointer.y / 10, 0],
             0.25,
             delta
         )

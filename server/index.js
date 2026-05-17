@@ -13,4 +13,4 @@ app.use("/", (req, res) => {
     res.status(200).json({ message: "Hello from Backend!" })
 });
 
-app.listen(8000, async () => console.log("Server has started on port 8000"))
+app.listen(3001, async () => console.log("Server has started on port 3001"))

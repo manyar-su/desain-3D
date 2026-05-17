@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(dir \"d:\\\\Website\\\\3D custom t-shirt\\\\client\\\\public\\\\\" 2>nul || echo \"Directory or files not found\")"
+    ]
+  }
+}

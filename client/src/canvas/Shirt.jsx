@@ -6,22 +6,46 @@ import state from "../store";
 
 const Shirt = () => {
     const snap = useSnapshot(state);
-    const { nodes, materials } = useGLTF('/shirt_baked.glb');
+    const { nodes, materials } = useGLTF('/model.glb');
 
     const logoTexture = useTexture(snap.logoDecal);
     const fullTexture = useTexture(snap.fullDecal);
 
-    useFrame((state, delta) => easing.dampC(materials.lambert1.color, snap.color, 0.25, delta));
+    // Find mesh node with geometry
+    const meshNode = Object.values(nodes).find(node => node.geometry);
+    const materialKey = Object.keys(materials)[0];
+    const material = materials[materialKey];
+
+    // Clone material dan remove texture map agar warna bisa di-change
+    const customMaterial = material.clone();
+    customMaterial.map = null;
+    customMaterial.color.set(snap.color);
+
+    useFrame((state, delta) => {
+        // Update warna smooth
+        if (customMaterial.color) {
+            easing.dampC(customMaterial.color, snap.color, 0.25, delta);
+        }
+    });
 
     const stateString = JSON.stringify(snap);
+
+    if (!meshNode) {
+        console.log("Nodes available:", Object.keys(nodes));
+        console.log("Materials available:", Object.keys(materials));
+        return null;
+    }
 
     return (
         <group key={stateString}>
             <mesh
-                castShadow
-                geometry={nodes.T_Shirt_male.geometry}
-                material={materials.lambert1}
-                material-roughness={1}
+                castShadow={false}
+                receiveShadow={false}
+                geometry={meshNode.geometry}
+                material={customMaterial}
+                position={[0, 0, 0]}
+                rotation={[Math.PI / 2, 0, 0]}
+                scale={1}
                 dispose={null}
             >
                 {snap.isFullTexture && (
@@ -34,9 +58,9 @@ const Shirt = () => {
                 )}
                 {snap.isLogoTexture && (
                     <Decal
-                        position={[0, 0.04, 0.15]}
+                        position={[snap.logoPosition.x, snap.logoPosition.y, snap.logoPosition.z]}
                         rotation={[0, 0, 0]}
-                        scale={0.15}
+                        scale={snap.logoScale}
                         map={logoTexture}
                         anisotropy={16}
                         depthTest={false}

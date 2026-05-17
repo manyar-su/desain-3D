@@ -11,21 +11,22 @@ const Backdrop = () => {
             frames={60}
             alphaTest={0.25}
             scale={10}
+            opacity={0.6}
             rotation={[Math.PI / 2, 0, 0]}
             position={[0, 0, -0.14]}
         >
             <RandomizedLight
-                amount={4}
-                radius={9}
-                intensity={0.55}
-                ambient={0.25}
+                amount={8}
+                radius={12}
+                intensity={0.45}
+                ambient={0.4}
                 position={[5, 5, -10]}
             />
             <RandomizedLight
                 amount={4}
-                radius={5}
-                intensity={0.25}
-                ambient={0.55}
+                radius={8}
+                intensity={0.2}
+                ambient={0.5}
                 position={[-5, 5, -9]}
             />
         </AccumulativeShadows>

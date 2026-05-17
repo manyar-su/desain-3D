@@ -8,7 +8,7 @@ import { download } from "../assets";
 import { downloadCanvasToImage, reader } from "../config/helpers";
 import { EditorTabs, FilterTabs, DecalTypes } from "../config/constants"
 import { fadeAnimation, slideAnimation } from "../config/motion"
-import { AIPicker, ColorPicker, FilePicker, CustomButton, Tab } from "../components"
+import { AIPicker, ColorPicker, FilePicker, CustomButton, Tab, LogoPositioner } from "../components"
 
 const Customizer = () => {
     const snap = useSnapshot(state);
@@ -22,7 +22,9 @@ const Customizer = () => {
     const [activeFilterTab, setActiveFilterTab] = useState({
         logoShirt: true,
         stylishShirt: false
-    })
+    });
+
+    const [showLogoPositioner, setShowLogoPositioner] = useState(false);
 
     // show tab content depending on the active tab
     const generateTabContent = () => {
@@ -155,6 +157,16 @@ const Customizer = () => {
                                 handleClick={() => handleActiveFilterTab(tab.name)}
                             />
                         ))}
+                        {/* Position Logo Button */}
+                        {snap.isLogoTexture && (
+                            <button
+                                className='download-btn ml-2'
+                                onClick={() => setShowLogoPositioner(true)}
+                                title="Position Logo"
+                            >
+                                <span className="text-sm">Move</span>
+                            </button>
+                        )}
                         {/* Download button */}
                         <button className='download-btn' onClick={downloadCanvasToImage}>
                             <img
@@ -164,6 +176,11 @@ const Customizer = () => {
                             />
                         </button>
                     </motion.div>
+
+                    {/* Logo Positioner Modal */}
+                    {showLogoPositioner && (
+                        <LogoPositioner onClose={() => setShowLogoPositioner(false)} />
+                    )}
                 </>
             )}
         </AnimatePresence>
